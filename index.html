@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumenburrow</title>
+<meta name="description" content="Lumenburrow is a free, cozy AI workshop that runs on your own Windows PC. Chat, code, make pictures, 3D models, stories and sounds with a team of friendly helpers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a warm landing page for a free app, in the app's own clothes
+   IDEA   the Lumenburrow app window itself: charcoal panels, gold glow, the crew inside
+   PICTURE a live app screen: sidebar + Sprocket answering a chat, sparkles drifting up
+   COLOUR charcoal #1f1e1c ground, gold #f2c96b accent, area colours teal/orange/green
+   TYPE   Inter 800 display + Inter text, as in the app
+   LAYOUT laptop: title row, then the app window full width; phone: title, window (no sidebar), cards */
+:root{color-scheme:dark;--bg:#1f1e1c;--side:#191817;--panel:#2a2826;--bubble:#34312e;--line:#4c4945;--line2:#5a5651;--ink:#ecebe8;--soft:#b9b5ad;--dim:#8f8b83;--gold:#f2c96b;--gold2:#f2b84b;--teal:#7fd6d0;--orange:#ffb37a;--green:#9be0b0;--purple:#c9a6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:12px;font:700 16px Inter,sans-serif;text-decoration:none;border:0;color:#2a1a10;background:linear-gradient(145deg,var(--gold),var(--gold2));box-shadow:0 0 0 0 #f2c96b55;transition:box-shadow .25s,transform .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 28px 4px #f2c96b55}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--gold);box-shadow:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:#191817ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+.logo img{width:30px;height:30px;object-fit:contain}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{display:inline-block;padding:8px 0;text-decoration:none;color:var(--soft);font-size:15px;font-weight:500}
+nav ul a:hover{color:var(--gold)}
+@media(max-width:600px){nav ul{margin:0;gap:0 16px}nav ul a{font-size:14px}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/sprocket-happy.webp" alt="">Lumenburrow</a>
+    <ul>
+      <li><a href="#why">Why it's nice</a></li>
+      <li><a href="#crew">Meet the crew</a></li>
+      <li><a href="#pc">Your PC</a></li>
+      <li><a href="#download">Download</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(48px,6vw,80px);background:radial-gradient(ellipse 70% 55% at 50% 72%,#3a2f17aa,transparent 70%),var(--bg);overflow:hidden}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 24px #f2c96b66}
+.top p{margin:0 0 20px;color:var(--soft);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1><em>Lumenburrow</em><br>Your cozy AI workshop, right on your PC</h1>
+      <div>
+        <p>Chat, code, make pictures, 3D models, stories and sounds with a little crew of helpers. It's free, and it lives on your own computer.</p>
+        <div class="cta"><a class="btn" href="#download">Coming soon</a><a class="btn ghost" href="#crew">Meet the crew</a></div>
+      </div>
+    </div>
+
+<style>
+.app{display:flex;height:clamp(440px,48vw,580px);background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #000a,0 0 0 1px #000,0 0 90px -10px #f2c96b33}
+.sb{flex:0 0 220px;display:flex;flex-direction:column;gap:2px;padding:14px 10px;background:var(--side);border-right:1px solid var(--line);font-size:14px}
+.sb .me{display:flex;align-items:center;gap:8px;padding:2px 8px 12px;font-weight:600}
+.sb .me img{width:24px;height:24px;object-fit:contain}
+.sb a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--soft)}
+.sb a.on{background:var(--panel);color:var(--ink);font-weight:600}
+.sb svg{width:16px;height:16px;flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb .lbl{font-size:12px;color:var(--dim);padding:12px 8px 4px}
+.sb .foot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px 0;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.sb .foot img{width:26px;height:26px;object-fit:contain}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.main{flex:1;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:14px}
+.bar b{font-weight:600}
+.pill{font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.msgs{flex:1;overflow:hidden;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:760px;width:100%;margin:0 auto;font-size:15px}
+.you{align-self:flex-end;background:var(--bubble);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:9px 14px;max-width:78%}
+.bot{display:flex;gap:12px;align-items:flex-start}
+.bot>img{width:42px;height:42px;object-fit:contain;flex:none;animation:bob 2.4s ease-in-out infinite}
+.steps{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--soft);margin-bottom:8px;max-width:440px}
+.steps i{width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+.steps.done i{animation:none;border-color:#5fd39a;border-radius:3px;border-width:0;background:#5fd39a}
+@keyframes spin{to{transform:rotate(360deg)}}
+.typed{margin:0;min-height:3.2em}
+.typed::after{content:"";display:inline-block;width:8px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--gold);animation:pulse .9s steps(1) infinite}
+.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;max-width:440px;opacity:0;transform:translateY(8px);transition:.5s}
+.made.show{opacity:1;transform:none}
+.made img{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid var(--line);image-rendering:pixelated}
+.box{margin:0 20px 18px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:8px 8px 8px 16px;color:var(--dim);font-size:15px}
+.box span{flex:1}
+.box i{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,var(--gold),var(--gold2))}
+.sample{margin:12px 0 0;font-size:13px;color:var(--dim);text-align:right}
+@keyframes bob{50%{translate:0 -5px}}
+@media(max-width:760px){.sb{display:none}.app{height:470px}.msgs{padding:14px}}
+</style>
+    <div class="app" role="img" aria-label="The Lumenburrow app: Sprocket answers a chat and makes three pictures">
+      <aside class="sb" aria-hidden="true">
+        <div class="me"><img src="img/sprocket-happy.webp" alt="">Lumenburrow</div>
+        <a class="on"><svg viewBox="0 0 24 24" stroke="#f2c96b"><path d="M12 5v14M5 12h14"/></svg>New chat</a>
+        <a><svg viewBox="0 0 24 24" stroke="#b9b5ad"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a>
+        <a><svg viewBox="0 0 24 24" stroke="#c9a6ff"><path d="M3 7h7l2 2h9v10H3z"/></svg>Projects</a>
+        <a><svg viewBox="0 0 24 24" stroke="#9be0b0"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/></svg>Books</a>
+        <a><svg viewBox="0 0 24 24" stroke="#7fd6d0"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Code</a>
+        <a><svg viewBox="0 0 24 24" stroke="#ffb37a"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Create</a>
+        <div class="lbl">Recent</div>
+        <a>Forest level ideas</a><a>Bedtime story</a><a>Shop music</a>
+        <div class="foot"><img src="img/sprocket-happy.webp" alt="">Sprocket &amp; crew<span style="flex:1"></span><span class="dot"></span></div>
+      </aside>
+      <div class="main">
+        <div class="bar"><b>Forest level ideas</b><span class="pill">My game</span></div>
+        <div class="msgs">
+          <div class="you">Make me three tiles for a cozy forest level: moss, mushrooms and a little path.</div>
+          <div class="bot"><img src="img/palette-happy.webp" alt="">
+            <div style="flex:1">
+              <div class="steps" id="steps"><i></i><b style="color:var(--ink);font-weight:600" id="stepTxt">Palette is painting…</b><span style="flex:1"></span><span class="pill">On this PC</span></div>
+              <p class="typed" id="typed"></p>
+              <div class="made" id="made">
+                <img src="img/tile-moss.png" alt="Moss tile">
+                <img src="img/tile-mushrooms.png" alt="Mushroom tile">
+                <img src="img/tile-path.png" alt="Path tile">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box"><span>Reply to the crew…</span><i></i></div>
+      </div>
+    </div>
+    <p class="sample">Example screen</p>
+  </div>
+</header>
+
+<style>
+.why{background:var(--side);border-block:1px solid var(--line)}
+h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;margin-bottom:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pt{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .2s,transform .2s}
+.pt:hover{border-color:var(--c);transform:translateY(-4px)}
+.pt svg{width:40px;height:40px;margin-bottom:14px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt h3{font-size:20px;margin-bottom:6px}
+.pt p{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band why" id="why">
+  <div class="wrap">
+    <h2>Why it's nice to have around</h2>
+    <div class="grid4">
+      <div class="pt" style="--c:var(--gold)"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg><h3>Free to use</h3><p>No subscription and no account. Download it and it's yours.</p></div>
+      <div class="pt" style="--c:var(--teal)"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Runs on your PC</h3><p>The AI lives on your computer, so your chats and files stay with you.</p></div>
+      <div class="pt" style="--c:var(--orange)"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><h3>Makes things</h3><p>Pictures, 3D models and animations, code and games, stories and sounds.</p></div>
+      <div class="pt" style="--c:var(--purple)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 4a4 4 0 010 8M22 21a6 6 0 00-4-5.6"/></svg><h3>Friendly helpers</h3><p>Four mascots show what they're working on and cheer when it's done.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 22px;overflow:hidden;transition:border-color .2s,box-shadow .25s}
+.card:hover{border-color:var(--c);box-shadow:0 0 40px -8px var(--c)}
+.pic{position:relative;height:180px;margin-bottom:14px;border-radius:12px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 28%,transparent),transparent 70%),var(--side);border:1px solid var(--line)}
+.pic img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;transition:opacity .2s,transform .25s;animation:bob 2.4s ease-in-out infinite}
+.card:nth-child(2) .pic img{animation-delay:-.6s}.card:nth-child(3) .pic img{animation-delay:-1.2s}.card:nth-child(4) .pic img{animation-delay:-1.8s}
+.pic img+img{opacity:0}
+.card:hover .pic img:first-child{opacity:0}
+.card:hover .pic img+img{opacity:1;transform:translateY(-6px) rotate(-3deg) scale(1.05)}
+.card h3{font-size:24px}
+.area{align-self:flex-start;margin:8px 0 10px;font-size:12.5px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:999px;padding:2px 10px}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.hint{margin:20px 0 0;color:var(--dim);font-size:14px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="crew">
+  <div class="wrap">
+    <h2>Meet the crew</h2>
+    <div class="cards">
+      <article class="card" style="--c:#f2c96b"><div class="pic"><img src="img/sprocket-happy.webp" alt="Sprocket the raccoon holding a gear"><img src="img/sprocket-cheering.webp" alt="" aria-hidden="true"></div>
+        <h3>Sprocket</h3><span class="area">Chat and everyday help</span><p>The heart of the burrow. Ask him anything and he'll find the right gear for the job.</p></article>
+      <article class="card" style="--c:#7fd6d0"><div class="pic"><img src="img/ziggy-happy.webp" alt="Ziggy the fox holding a game controller"><img src="img/ziggy-cheering.webp" alt="" aria-hidden="true"></div>
+        <h3>Ziggy</h3><span class="area">Code and games</span><p>Roblox, Godot, web pages and Python, one button at a time.</p></article>
+      <article class="card" style="--c:#ffb37a"><div class="pic"><img src="img/palette-happy.webp" alt="Palette the baby dragon holding a paintbrush"><img src="img/palette-cheering.webp" alt="" aria-hidden="true"></div>
+        <h3>Palette</h3><span class="area">Art and 3D</span><p>Pictures, 3D models and animations, painted from a few of your words.</p></article>
+      <article class="card" style="--c:#9be0b0"><div class="pic"><img src="img/quill-happy.webp" alt="Quill the owl holding a pencil"><img src="img/quill-cheering.webp" alt="" aria-hidden="true"></div>
+        <h3>Quill</h3><span class="area">Books and sounds</span><p>Helps your stories grow, then gives them voices, music and sound effects.</p></article>
+    </div>
+    <p class="hint">Hover over a card to give them a cheer.</p>
+  </div>
+</section>
+
+<style>
+.pc{background:var(--side);border-block:1px solid var(--line)}
+.pc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.pc h2{margin-bottom:16px}
+.pc .side p{margin:0;color:var(--soft);max-width:30em}
+.pc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pc li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.pc li b{display:block;font-weight:600}
+.pc li span{color:var(--soft);font-size:15px}
+.pc .n{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#3a2f17;border:1px solid #5a4620;color:var(--gold);font-weight:700}
+@media(max-width:760px){.pc .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pc" id="pc">
+  <div class="wrap">
+    <div class="side">
+      <h2>What your PC needs</h2>
+      <p>Lumenburrow does its thinking on your own computer, so it likes a bit of muscle. It checks your PC when you install it and picks the right size of AI for you.</p>
+    </div>
+    <ul>
+      <li><span class="n">1</span><div><b>Windows 10 or 11 (64-bit)</b><span>Mac and Linux aren't supported yet.</span></div></li>
+      <li><span class="n">2</span><div><b>NVIDIA graphics card, 8 GB or more</b><span>Recommended. Other PCs get a smaller AI automatically.</span></div></li>
+      <li><span class="n">3</span><div><b>32 GB of memory (RAM)</b><span>Recommended for the bigger helpers.</span></div></li>
+      <li><span class="n">4</span><div><b>Room on your drive</b><span>The AI downloads after install. It's several GB, and you can pause and resume it.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.dl{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 100%,#3a2f17,transparent 70%),var(--bg)}
+.dl .wrap{display:flex;flex-direction:column;align-items:center}
+.dl .row{display:flex;align-items:flex-end;gap:clamp(4px,2vw,20px);margin-bottom:20px}
+.dl .row img{height:clamp(80px,12vw,140px);width:auto;animation:bob 2.4s ease-in-out infinite}
+.dl .row img:nth-child(2){animation-delay:-.6s}.dl .row img:nth-child(3){animation-delay:-1.2s}.dl .row img:nth-child(4){animation-delay:-1.8s}
+.dl h2{margin-bottom:12px}
+.dl p{color:var(--soft);max-width:32em;margin:0 0 24px}
+.dl .btn{cursor:default}
+</style>
+<section class="band dl" id="download">
+  <div class="wrap">
+    <div class="row" aria-hidden="true">
+      <img src="img/sprocket-cheering.webp" alt=""><img src="img/ziggy-cheering.webp" alt=""><img src="img/palette-cheering.webp" alt=""><img src="img/quill-cheering.webp" alt="">
+    </div>
+    <h2>Download</h2>
+    <p>The crew is still tidying the burrow. The download for Windows will be right here very soon.</p>
+    <span class="btn" aria-disabled="true">Coming soon</span>
+  </div>
+</section>
+
+<style>
+footer{background:var(--side);border-top:1px solid var(--line);color:var(--dim);padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer b{color:var(--ink)}
+</style>
+<footer>
+  <div class="wrap">
+    <b>Lumenburrow</b>
+    <span>Privacy: this site has no cookies, no trackers and no sign-ups.</span>
+    <span>© 2026 Lumenburrow</span>
+  </div>
+</footer>
+
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the example chat plays out
+  const typed = document.getElementById('typed'), steps = document.getElementById('steps'), stepTxt = document.getElementById('stepTxt'), made = document.getElementById('made');
+  const line = 'Here are three cozy forest tiles. They repeat without seams, so you can lay them side by side.';
+  const play = () => {
+    typed.textContent = ''; made.classList.remove('show'); steps.classList.remove('done'); stepTxt.textContent = 'Palette is painting…';
+    setTimeout(() => {
+      steps.classList.add('done'); stepTxt.textContent = '3 pictures made';
+      let i = 0; const t = setInterval(() => { typed.textContent = line.slice(0, ++i); if (i >= line.length) { clearInterval(t); made.classList.add('show'); setTimeout(play, 6000); } }, 28);
+    }, 1800);
+  };
+  if (still) { steps.classList.add('done'); stepTxt.textContent = '3 pictures made'; typed.textContent = line; made.classList.add('show'); } else play();
+
+  // gold sparkles drifting up the page
+  const c = document.getElementById('fx'), x = c.getContext('2d');
+  let W, H, motes = [], pops = [];
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener('resize', size);
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let i = 0, n = Math.round(Math.min(36, W / 34)); i < n; i++) motes.push({ x: rnd() * W, y: rnd() * H, v: .15 + rnd() * .35, w: rnd() * 6.28, z: 1 + rnd() * 2.2 });
+  const star = (px, py, r, a) => { x.globalAlpha = a; x.beginPath(); x.moveTo(px, py - r); x.lineTo(px + r * .3, py - r * .3); x.lineTo(px + r, py); x.lineTo(px + r * .3, py + r * .3); x.lineTo(px, py + r); x.lineTo(px - r * .3, py + r * .3); x.lineTo(px - r, py); x.lineTo(px - r * .3, py - r * .3); x.closePath(); x.fill(); };
+  const burst = (bx, by, col) => { for (let i = 0; i < 16; i++) { const a = rnd() * 6.28, v = 1.5 + rnd() * 3; pops.push({ x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, l: 1, col }); } };
+  const tick = t => {
+    x.clearRect(0, 0, W, H); x.fillStyle = '#f2c96b';
+    for (const m of motes) {
+      m.y -= m.v; m.x += Math.sin(t / 1400 + m.w) * .3; if (m.y < -10) { m.y = H + 10; m.x = rnd() * W; }
+      star(m.x, m.y, m.z * 2, .25 + .45 * (.5 + .5 * Math.sin(t / 600 + m.w)));
+    }
+    pops = pops.filter(p => p.l > 0);
+    for (const p of pops) { p.x += p.vx; p.y += p.vy; p.vy += .14; p.l -= .025; x.fillStyle = p.col; star(p.x, p.y, 4, Math.max(0, p.l)); }
+    x.globalAlpha = 1; requestAnimationFrame(tick);
+  };
+  if (!still) requestAnimationFrame(tick);
+
+  document.querySelectorAll('.card').forEach(el => el.addEventListener('mouseenter', () => {
+    if (still) return; const r = el.querySelector('.pic').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .35, getComputedStyle(el).getPropertyValue('--c').trim() || '#f2c96b');
+  }));
+}
+</script>
+</body>
+</html>
