@@ -78,16 +78,40 @@ nav ul a:hover{color:var(--gold)}
     </div>
 
 <style>
-.app{display:flex;height:clamp(440px,48vw,580px);background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #000a,0 0 0 1px #000,0 0 90px -10px #f2c96b33}
-.sb{flex:0 0 220px;display:flex;flex-direction:column;gap:2px;padding:14px 10px;background:var(--side);border-right:1px solid var(--line);font-size:14px}
-.sb .me{display:flex;align-items:center;gap:8px;padding:2px 8px 12px;font-weight:600}
-.sb .me img{width:24px;height:24px;object-fit:contain}
-.sb a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--soft)}
-.sb a.on{background:var(--panel);color:var(--ink);font-weight:600}
-.sb svg{width:18px;height:18px;flex:none}
-.sb .lbl{font-size:12px;color:var(--dim);padding:12px 8px 4px}
-.sb .foot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px 0;display:flex;align-items:center;gap:10px;color:var(--ink)}
-.sb .foot img{width:26px;height:26px;object-fit:contain}
+.app{display:flex;height:clamp(500px,52vw,640px);background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #000a,0 0 0 1px #000,0 0 90px -10px #f2c96b33}
+.sb{flex:0 0 232px;display:flex;flex-direction:column;gap:1px;line-height:1.3;padding:16px 12px 0;background:var(--side);border-right:1px solid var(--line);overflow:hidden;font-size:14px}
+.sb svg{flex:none}
+.sb .sbt{display:flex;align-items:center;gap:8px;padding:2px 4px 10px 10px;flex:none}
+.sb .sbt img{width:26px;height:26px;object-fit:contain}
+.sb .sbt b{font-weight:600;font-size:16px}
+.sb .cb{margin-left:auto;width:30px;height:30px;display:grid;place-items:center;color:var(--dim)}
+.sb .it{flex:none;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;color:var(--soft);font-size:14.5px;white-space:nowrap}
+.sb .it.nc{color:var(--ink);font-weight:600}
+.sb kbd{margin-left:auto;font:inherit;font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.sb .cv{margin-left:auto;display:inline-flex;color:var(--dim)}
+.sb .lb{flex:none;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim);padding:14px 10px 4px;white-space:nowrap}
+.sb .lb.rc{gap:6px;padding-top:12px}
+.sb .fd{display:inline-flex;color:var(--dim);width:24px;justify-content:center}
+.sb .lb .fd{width:auto}
+.sb .fd.dn svg{transform:rotate(90deg)}
+.sb .pj{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 2px;color:var(--ink);white-space:nowrap}
+.sb .pj .fd{margin-right:-6px}
+.sb .pn{overflow:hidden;text-overflow:ellipsis}
+.sb .pj i{font-style:normal;color:var(--gold);font-size:11px}
+.sb .ch{flex:none;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;color:var(--soft);font-size:13.5px;white-space:nowrap}
+.sb .ch.sub{padding-left:30px}
+.sb .ch.on{background:var(--panel);color:var(--ink);font-weight:600}
+.sb .bt{width:13px;display:inline-flex}
+.sb .bt:empty{display:none}
+.sb .ch.sub .bt:empty{display:inline-flex}
+.sb .bt svg{animation:pulse 1.4s ease-in-out infinite}
+.sb .ct{overflow:hidden;text-overflow:ellipsis}
+.sb .sa{font-size:12px;color:var(--dim);padding:2px 10px 6px 49px}
+.sb .lst{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:1px;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.sb .foot{flex:none;white-space:nowrap;font-size:14px;display:flex;align-items:center;gap:10px;padding:10px 10px 14px;border-top:1px solid var(--line);margin-top:6px;color:var(--ink)}
+.sb .foot img{width:28px;height:28px;object-fit:contain}
+.sb .foot .dot{margin-left:auto;width:7px;height:7px;background:#5fd39a;box-shadow:none;animation:none}
+.sb .foot .cv{margin-left:4px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 .main{flex:1;display:flex;flex-direction:column}
@@ -116,20 +140,29 @@ nav ul a:hover{color:var(--gold)}
 </style>
     <div class="app" role="img" aria-label="The Lumenburrow app: Sprocket answers a chat and makes three pictures">
       <aside class="sb" aria-hidden="true">
-        <div class="me"><img src="img/sprocket-happy.webp" alt="">Lumenburrow</div>
-        <a class="on"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 013 13.5z" fill="#f2c96b" fill-opacity=".42"/><path d="M11.5 6.5v6M8.5 9.5h6" stroke="#f2c96b" stroke-width="2.4" stroke-linecap="round"/><path d="M20 1.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#f2c96b"/></svg>New chat</a>
-        <a><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="#b9b5ad" fill-opacity=".42" stroke="#b9b5ad" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="#b9b5ad" stroke-width="3.2" stroke-linecap="round"/><path d="M7.5 9a3.2 3.2 0 012.8-2.3" stroke="#fff" stroke-opacity=".75" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="M10.5 9.2l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="#f2c96b"/></svg>Search</a>
-        <a><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H10l2 2.2h7.5A1.5 1.5 0 0121 8.7V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z" fill="#c9a6ff" fill-opacity=".42"/><rect x="6" y="6.5" width="11" height="7" rx="1" fill="#fff" fill-opacity=".85" transform="rotate(-6 11.5 10)"/><path d="M8 8.6h6M8 10.6h4" stroke="#c9a6ff" stroke-width="1.2" stroke-linecap="round" transform="rotate(-6 11.5 10)"/><path d="M3 11h18v7a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z" fill="#c9a6ff"/></svg>Projects</a>
-        <a><svg viewBox="0 0 24 24"><g transform="rotate(-10 10 12)"><rect x="3" y="5" width="12" height="14" rx="1.6" fill="#ff9fc4" fill-opacity=".42"/></g><g transform="rotate(8 14 12)"><rect x="9" y="4" width="12" height="14" rx="1.6" fill="#fff" fill-opacity=".92"/><rect x="10.5" y="5.5" width="9" height="8" rx="1" fill="#ff9fc4"/><circle cx="17.5" cy="7.5" r="1.2" fill="#f2c96b"/><path d="M10.5 12.5l3-3 2.2 2.2 1.3-1.3 2.5 2.1v1H10.5z" fill="#fff" fill-opacity=".55"/></g></svg>Library</a>
-        <a><svg viewBox="0 0 24 24"><path d="M12 6c-2.5-1.8-5.5-2.2-9-1.5v14c3.5-.7 6.5-.3 9 1.5z" fill="#9be0b0"/><path d="M12 6c2.5-1.8 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.3-9 1.5z" fill="#9be0b0" fill-opacity=".45"/><path d="M5.5 8.5c1.6-.2 3 0 4.3.6M5.5 11.5c1.6-.2 3 0 4.3.6" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M16 4.5v7l1.6-1.3 1.6 1.3V4.2" fill="#f2c96b"/></svg>Books</a>
-        <a><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3.5" fill="#7fd6d0" fill-opacity=".42"/><path d="M2.5 7.5A3.5 3.5 0 016 4h12a3.5 3.5 0 013.5 3.5V8h-19z" fill="#7fd6d0"/><circle cx="5.5" cy="6" r=".9" fill="#ff8a80"/><circle cx="8" cy="6" r=".9" fill="#f2c96b"/><path d="M8.5 11.5l-2.5 2.5 2.5 2.5" stroke="#7fd6d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="11" y="15.2" width="4.5" height="1.8" rx=".9" fill="#f2c96b"/></svg>Code</a>
-        <a><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2.5 7 2.5 11.6c0 3.6 2.8 5.4 5.3 5.4 1.3 0 1.9.7 1.9 1.6 0 1.3.9 2.4 2.6 2.4 5.4 0 9.2-4.3 9.2-9.4C21.5 6.8 17.5 3 12 3z" fill="#ffb37a" fill-opacity=".9"/><circle cx="7.4" cy="10.6" r="1.6" fill="#ff8a80"/><circle cx="10.6" cy="6.8" r="1.6" fill="#f2c96b"/><circle cx="15.4" cy="7.4" r="1.6" fill="#7fd6d0"/><circle cx="17.6" cy="11.6" r="1.6" fill="#c9a6ff"/><circle cx="12.6" cy="16.2" r="2" fill="#1f1e1c" fill-opacity=".55"/></svg>Create</a>
-        <div class="lbl">Recent</div>
-        <a>Forest level ideas</a><a>Bedtime story</a><a>Shop music</a>
-        <div class="foot"><img src="img/sprocket-happy.webp" alt="">Sprocket &amp; crew<span style="flex:1"></span><span class="dot"></span></div>
+        <div class="sbt"><img src="img/sprocket-happy.webp" alt=""><b>Lumenburrow</b><span class="cb"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></span></div>
+        <span class="it nc"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 013 13.5z" fill="#f2c96b" fill-opacity=".42"/><path d="M11.5 6.5v6M8.5 9.5h6" stroke="#f2c96b" stroke-width="2.4" stroke-linecap="round"/><path d="M20 1.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#f2c96b"/></svg><span>New chat</span></span>
+        <span class="it"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="#b9b5ad" fill-opacity=".42" stroke="#b9b5ad" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="#b9b5ad" stroke-width="3.2" stroke-linecap="round"/><path d="M7.5 9a3.2 3.2 0 012.8-2.3" stroke="#fff" stroke-opacity=".75" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="M10.5 9.2l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="#f2c96b"/></svg><span>Search</span><kbd>Ctrl K</kbd></span>
+        <span class="it"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H10l2 2.2h7.5A1.5 1.5 0 0121 8.7V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z" fill="#c9a6ff" fill-opacity=".42"/><rect x="6" y="6.5" width="11" height="7" rx="1" fill="#fff" fill-opacity=".85" transform="rotate(-6 11.5 10)"/><path d="M8 8.6h6M8 10.6h4" stroke="#c9a6ff" stroke-width="1.2" stroke-linecap="round" transform="rotate(-6 11.5 10)"/><path d="M3 11h18v7a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z" fill="#c9a6ff"/></svg><span>Projects</span></span>
+        <span class="it"><svg width="18" height="18" viewBox="0 0 24 24"><g transform="rotate(-10 10 12)"><rect x="3" y="5" width="12" height="14" rx="1.6" fill="#ff9fc4" fill-opacity=".42"/></g><g transform="rotate(8 14 12)"><rect x="9" y="4" width="12" height="14" rx="1.6" fill="#fff" fill-opacity=".92"/><rect x="10.5" y="5.5" width="9" height="8" rx="1" fill="#ff9fc4"/><circle cx="17.5" cy="7.5" r="1.2" fill="#f2c96b"/><path d="M10.5 12.5l3-3 2.2 2.2 1.3-1.3 2.5 2.1v1H10.5z" fill="#fff" fill-opacity=".55"/></g></svg><span>Library</span></span>
+        <span class="it"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 6c-2.5-1.8-5.5-2.2-9-1.5v14c3.5-.7 6.5-.3 9 1.5z" fill="#9be0b0"/><path d="M12 6c2.5-1.8 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.3-9 1.5z" fill="#9be0b0" fill-opacity=".45"/><path d="M5.5 8.5c1.6-.2 3 0 4.3.6M5.5 11.5c1.6-.2 3 0 4.3.6" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M16 4.5v7l1.6-1.3 1.6 1.3V4.2" fill="#f2c96b"/></svg><span>Books</span></span>
+        <span class="it"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3.5" fill="#7fd6d0" fill-opacity=".42"/><path d="M2.5 7.5A3.5 3.5 0 016 4h12a3.5 3.5 0 013.5 3.5V8h-19z" fill="#7fd6d0"/><circle cx="5.5" cy="6" r=".9" fill="#ff8a80"/><circle cx="8" cy="6" r=".9" fill="#f2c96b"/><path d="M8.5 11.5l-2.5 2.5 2.5 2.5" stroke="#7fd6d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="11" y="15.2" width="4.5" height="1.8" rx=".9" fill="#f2c96b"/></svg><span>Code</span></span>
+        <span class="it"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2.5 7 2.5 11.6c0 3.6 2.8 5.4 5.3 5.4 1.3 0 1.9.7 1.9 1.6 0 1.3.9 2.4 2.6 2.4 5.4 0 9.2-4.3 9.2-9.4C21.5 6.8 17.5 3 12 3z" fill="#ffb37a" fill-opacity=".9"/><circle cx="7.4" cy="10.6" r="1.6" fill="#ff8a80"/><circle cx="10.6" cy="6.8" r="1.6" fill="#f2c96b"/><circle cx="15.4" cy="7.4" r="1.6" fill="#7fd6d0"/><circle cx="17.6" cy="11.6" r="1.6" fill="#c9a6ff"/><circle cx="12.6" cy="16.2" r="2" fill="#1f1e1c" fill-opacity=".55"/></svg><span>Create</span><span class="cv"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span>
+        <div class="lst"><span class="lb">Projects<span class="fd dn"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span>
+        <span class="pj"><span class="fd dn"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span><svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H10l2 2.2h7.5A1.5 1.5 0 0121 8.7V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z" fill="#c9a6ff" fill-opacity=".42"/><rect x="6" y="6.5" width="11" height="7" rx="1" fill="#fff" fill-opacity=".85" transform="rotate(-6 11.5 10)"/><path d="M8 8.6h6M8 10.6h4" stroke="#c9a6ff" stroke-width="1.2" stroke-linecap="round" transform="rotate(-6 11.5 10)"/><path d="M3 11h18v7a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z" fill="#c9a6ff"/></svg><span class="pn">Forest Quest</span><i>★</i></span>
+        <span class="ch on sub"><span class="bt"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M13.5 2L4.5 14h6.5l-1 8 9-12h-6.5z" fill="#ffb37a"/><path d="M12.4 4.6L8 10.5" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></span><span class="ct">Forest level ideas</span></span>
+        <span class="ch sub"><span class="bt"></span><span class="ct">Boss fight music</span></span>
+        <span class="sa">Show all (12)</span>
+        <span class="pj"><span class="fd"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 6c-2.5-1.8-5.5-2.2-9-1.5v14c3.5-.7 6.5-.3 9 1.5z" fill="#9be0b0"/><path d="M12 6c2.5-1.8 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.3-9 1.5z" fill="#9be0b0" fill-opacity=".45"/><path d="M5.5 8.5c1.6-.2 3 0 4.3.6M5.5 11.5c1.6-.2 3 0 4.3.6" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M16 4.5v7l1.6-1.3 1.6 1.3V4.2" fill="#f2c96b"/></svg><span class="pn">The Sleepy Dragon</span></span>
+        <span class="pj"><span class="fd"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span><svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H10l2 2.2h7.5A1.5 1.5 0 0121 8.7V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z" fill="#c9a6ff" fill-opacity=".42"/><rect x="6" y="6.5" width="11" height="7" rx="1" fill="#fff" fill-opacity=".85" transform="rotate(-6 11.5 10)"/><path d="M8 8.6h6M8 10.6h4" stroke="#c9a6ff" stroke-width="1.2" stroke-linecap="round" transform="rotate(-6 11.5 10)"/><path d="M3 11h18v7a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z" fill="#c9a6ff"/></svg><span class="pn">Space Farm</span></span>
+        <span class="lb rc"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8.5" fill="#8fb4ff" fill-opacity=".42"/><path d="M12 7.5v5l3.2 2" stroke="#8fb4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3.5 6.5l2.5-3M20.5 6.5l-2.5-3" stroke="#8fb4ff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12.5" r="1.3" fill="#f2c96b"/></svg><span>Recent</span></span>
+        <span class="ch"><span class="bt"></span><span class="ct">Bedtime story</span></span>
+        <span class="ch"><span class="bt"></span><span class="ct">Pizza dough help</span></span>
+        </div>
+        <div class="foot"><img src="img/sprocket-happy.webp" alt="">Sprocket &amp; tools<span class="dot"></span><span class="cv"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
       </aside>
       <div class="main">
-        <div class="bar"><b>Forest level ideas</b><span class="pill">My game</span></div>
+        <div class="bar"><b>Forest level ideas</b><span class="pill">Forest Quest</span></div>
         <div class="msgs">
           <div class="you">Make me three tiles for a cozy forest level: moss, mushrooms and a little path.</div>
           <div class="bot"><img src="img/palette-happy.webp" alt="">
