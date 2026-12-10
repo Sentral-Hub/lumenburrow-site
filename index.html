@@ -204,7 +204,7 @@ h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;margin-bottom:32px}
       <div class="pt" style="--c:var(--gold)"><img class="ico" src="img/icon-gift.png" alt="" width="48" height="48"><h3>Free to use</h3><p>No subscription and no account. Download it and it's yours.</p></div>
       <div class="pt" style="--c:var(--teal)"><img class="ico" src="img/icon-pc.png" alt="" width="48" height="48"><h3>Runs on your PC</h3><p>The AI lives on your computer, so your chats and files stay with you.</p></div>
       <div class="pt" style="--c:var(--orange)"><img class="ico" src="img/icon-wand.png" alt="" width="48" height="48"><h3>Bring ideas to life</h3><p>Describe it and the crew makes it: art, 3D models, games, stories and sounds.</p></div>
-      <div class="pt" style="--c:var(--purple)"><img class="ico" src="img/icon-friends.png" alt="" width="48" height="48"><h3>Friendly helpers</h3><p>Four mascots show what they're working on and cheer when it's done.</p></div>
+      <div class="pt" style="--c:var(--purple)"><img class="ico" src="img/icon-friends.png" alt="" width="48" height="48"><h3>Friendly helpers</h3><p>Four mascots show what they're working on and cheer when it's done. Already use Claude, ChatGPT, Gemini or Copilot? The crew can team up with it, and asks before sending anything.</p></div>
     </div>
   </div>
 </section>
@@ -292,6 +292,19 @@ h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;margin-bottom:32px}
 </section>
 
 <style>
+.safe .wrap{max-width:760px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:22px 26px}
+.safe h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 10px}
+.safe p{color:var(--soft);margin:0}
+.safe b{color:var(--ink)}
+</style>
+<section class="band safe" id="safety" style="padding-top:0">
+  <div class="wrap">
+    <h2>Safety &amp; disclaimer</h2>
+    <p><b>Use at your own risk.</b> Lumenburrow runs AI on your own computer, which works your graphics card and processor hard. It watches temperatures and pauses or stops work to protect your PC, but it can't guarantee your hardware's safety. Keep your PC well ventilated, its drivers up to date, and don't run it on hardware that's already overheating or faulty. Lumenburrow is provided "as is", without warranty of any kind (MIT license); the authors aren't responsible for any damage, data loss or other problems from using it.</p>
+  </div>
+</section>
+
+<style>
 footer{background:var(--side);border-top:1px solid var(--line);color:var(--dim);padding:24px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
 footer b{color:var(--ink)}
@@ -300,6 +313,7 @@ footer b{color:var(--ink)}
   <div class="wrap">
     <b>Lumenburrow</b>
     <span>Privacy: this site has no cookies, no trackers and no sign-ups.</span>
+    <a href="#safety" style="color:inherit">Safety &amp; disclaimer</a>
     <span>© 2026 Lumenburrow</span>
   </div>
 </footer>
