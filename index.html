@@ -34,6 +34,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <style>
@@ -57,6 +58,7 @@ nav ul a:hover{color:var(--gold)}
     </ul>
   </div>
 </nav>
+<main id="main">
 
 <style>
 .hero{position:relative;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(48px,6vw,80px);background:radial-gradient(ellipse 70% 55% at 50% 72%,#3a2f17aa,transparent 70%),var(--bg);overflow:hidden}
@@ -121,7 +123,7 @@ nav ul a:hover{color:var(--gold)}
 .msgs{flex:1;overflow:hidden;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:760px;width:100%;margin:0 auto;font-size:15px}
 .you{align-self:flex-end;background:var(--bubble);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:9px 14px;max-width:78%}
 .bot{display:flex;gap:12px;align-items:flex-start}
-.bot>img{width:42px;height:42px;object-fit:contain;flex:none;animation:bob 2.4s ease-in-out infinite}
+.bot>img{width:42px;height:42px;object-fit:contain;flex:none;animation:bob 2.4s ease-in-out 2}
 .steps{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--soft);margin-bottom:8px;max-width:440px}
 .steps i{width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
 .steps.done i{animation:none;border-color:#5fd39a;border-radius:3px;border-width:0;background:#5fd39a}
@@ -132,9 +134,11 @@ nav ul a:hover{color:var(--gold)}
 .made.show{opacity:1;transform:none}
 .made img{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid var(--line);image-rendering:pixelated}
 .box{margin:0 20px 18px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:8px 8px 8px 16px;color:var(--dim);font-size:15px}
-.box span{flex:1}
+.box span{flex:1;color:#939088}
 .box i{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,var(--gold),var(--gold2))}
 .sample{margin:12px 0 0;font-size:13px;color:var(--dim);text-align:right}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:8px;top:8px;z-index:100;padding:8px 12px;background:#f2c90a;color:#2a1a10}
 @keyframes bob{50%{translate:0 -5px}}
 @media(max-width:760px){.sb{display:none}.app{height:470px}.msgs{padding:14px}}
 </style>
@@ -212,13 +216,14 @@ h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;margin-bottom:32px}
 <style>
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 22px;overflow:hidden;transition:border-color .2s,box-shadow .25s}
-.card:hover{border-color:var(--c);box-shadow:0 0 40px -8px var(--c)}
+.card:hover,.card:focus-within{border-color:var(--c);box-shadow:0 0 40px -8px var(--c)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .pic{position:relative;height:180px;margin-bottom:14px;border-radius:12px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 28%,transparent),transparent 70%),var(--side);border:1px solid var(--line)}
-.pic img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;transition:opacity .2s,transform .25s;animation:bob 2.4s ease-in-out infinite}
+.pic img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;transition:opacity .2s,transform .25s;animation:bob 2.4s ease-in-out 2}
 .card:nth-child(2) .pic img{animation-delay:-.6s}.card:nth-child(3) .pic img{animation-delay:-1.2s}.card:nth-child(4) .pic img{animation-delay:-1.8s}
 .pic img+img{opacity:0}
-.card:hover .pic img:first-child{opacity:0}
-.card:hover .pic img+img{opacity:1;transform:translateY(-6px) rotate(-3deg) scale(1.05)}
+.card:hover .pic img:first-child,.card:focus-within .pic img:first-child{opacity:0}
+.card:hover .pic img+img,.card:focus-within .pic img+img{opacity:1;transform:translateY(-6px) rotate(-3deg) scale(1.05)}
 .card h3{font-size:24px}
 .area{align-self:flex-start;margin:8px 0 10px;font-size:12.5px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:999px;padding:2px 10px}
 .card p{margin:0;color:var(--soft);font-size:16px}
@@ -230,13 +235,13 @@ h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;margin-bottom:32px}
   <div class="wrap">
     <h2>Meet the crew</h2>
     <div class="cards">
-      <article class="card" style="--c:#f2c96b"><div class="pic"><img src="img/sprocket-happy.webp" alt="Sprocket the raccoon holding a gear"><img src="img/sprocket-cheering.webp" alt="" aria-hidden="true"></div>
+      <article class="card" tabindex="0" style="--c:#f2c96b"><div class="pic"><img src="img/sprocket-happy.webp" alt="Sprocket the raccoon holding a gear"><img src="img/sprocket-cheering.webp" alt="" aria-hidden="true"></div>
         <h3>Sprocket</h3><span class="area">Chat and everyday help</span><p>The heart of the burrow. Ask him anything and he'll find the right gear for the job.</p></article>
-      <article class="card" style="--c:#7fd6d0"><div class="pic"><img src="img/ziggy-happy.webp" alt="Ziggy the fox holding a game controller"><img src="img/ziggy-cheering.webp" alt="" aria-hidden="true"></div>
+      <article class="card" tabindex="0" style="--c:#7fd6d0"><div class="pic"><img src="img/ziggy-happy.webp" alt="Ziggy the fox holding a game controller"><img src="img/ziggy-cheering.webp" alt="" aria-hidden="true"></div>
         <h3>Ziggy</h3><span class="area">Code and games</span><p>Roblox, Godot, web pages and Python. Ask for a clicker, obby or tycoon and he starts a playable one, then reshapes it to your idea.</p></article>
-      <article class="card" style="--c:#ffb37a"><div class="pic"><img src="img/palette-happy.webp" alt="Palette the baby dragon holding a paintbrush"><img src="img/palette-cheering.webp" alt="" aria-hidden="true"></div>
+      <article class="card" tabindex="0" style="--c:#ffb37a"><div class="pic"><img src="img/palette-happy.webp" alt="Palette the baby dragon holding a paintbrush"><img src="img/palette-cheering.webp" alt="" aria-hidden="true"></div>
         <h3>Palette</h3><span class="area">Art and 3D</span><p>Pictures, 3D models and animations, painted from a few of your words.</p></article>
-      <article class="card" style="--c:#9be0b0"><div class="pic"><img src="img/quill-happy.webp" alt="Quill the owl holding a pencil"><img src="img/quill-cheering.webp" alt="" aria-hidden="true"></div>
+      <article class="card" tabindex="0" style="--c:#9be0b0"><div class="pic"><img src="img/quill-happy.webp" alt="Quill the owl holding a pencil"><img src="img/quill-cheering.webp" alt="" aria-hidden="true"></div>
         <h3>Quill</h3><span class="area">Books and sounds</span><p>Helps your stories grow, draws pictures of your characters, exports e-books, and gives them voices, music and sound effects. A book can even sync between two PCs.</p></article>
     </div>
     <p class="hint">Hover over a card to give them a cheer.</p>
@@ -274,7 +279,7 @@ h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;margin-bottom:32px}
 .dl{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 100%,#3a2f17,transparent 70%),var(--bg)}
 .dl .wrap{display:flex;flex-direction:column;align-items:center}
 .dl .row{display:flex;align-items:flex-end;gap:clamp(4px,2vw,20px);margin-bottom:20px}
-.dl .row img{height:clamp(80px,12vw,140px);width:auto;animation:bob 2.4s ease-in-out infinite}
+.dl .row img{height:clamp(80px,12vw,140px);width:auto;animation:bob 2.4s ease-in-out 2}
 .dl .row img:nth-child(2){animation-delay:-.6s}.dl .row img:nth-child(3){animation-delay:-1.2s}.dl .row img:nth-child(4){animation-delay:-1.8s}
 .dl h2{margin-bottom:12px}
 .dl p{color:var(--soft);max-width:32em;margin:0 0 24px}
@@ -304,10 +309,13 @@ h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;margin-bottom:32px}
   </div>
 </section>
 
+</main>
+
 <style>
 footer{background:var(--side);border-top:1px solid var(--line);color:var(--dim);padding:24px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
 footer b{color:var(--ink)}
+footer a[href="#safety"]{display:inline-block;padding:6px 0}
 </style>
 <footer>
   <div class="wrap">
