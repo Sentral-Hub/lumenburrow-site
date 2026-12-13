@@ -12,3 +12,10 @@ Checks (headless Chromium, local build):
 - First Tab focuses the skip link, visible at 8px,8px.
 - Tab reaches all 4 crew cards; focus outline shown.
 - WebAbility scan_page not run (needs public URL); re-run after deploy.
+
+## Live check, 2026-12-12 ET (WAVE)
+Run on https://lumenburrow.com/ in Chrome through wave.webaim.org (no extension installed).
+- Errors 0, contrast errors 0, alerts 0. Features 26, structure 21, ARIA 15. AIM score 10/10.
+- First Tab shows "Skip to main content".
+- Tab order: skip link, logo, 4 nav links, 2 hero buttons, then Sprocket, Ziggy, Palette, Quill cards. Focused card shows its outline.
+- Not covered: screen reader, mobile widths.
